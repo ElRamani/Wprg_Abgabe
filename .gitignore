@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Local editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Lokale Datenbank und Testberichte
+backend/data/
+*.sqlite
+coverage/
