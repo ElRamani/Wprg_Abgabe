@@ -1,0 +1,244 @@
+.birthday-game {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.tear-off {
+  position: relative;
+  width: min(320px, 82vw);
+  aspect-ratio: 4 / 5;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.tear-off:focus-visible {
+  outline-offset: 6px;
+}
+
+.tear-off__top,
+.calendar-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.calendar-sheet {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  padding: 2.2rem 1.4rem 1.2rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px 4px 10px 10px;
+  box-shadow: 5px 7px 0 rgb(35 48 107 / 14%);
+}
+
+.calendar-sheet--under {
+  transform: translate(4px, 5px);
+  box-shadow: none;
+  background: #f1f0f8;
+}
+
+.calendar-sheet__rings {
+  position: absolute;
+  top: -12px;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.calendar-sheet__rings span {
+  width: 12px;
+  height: 24px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--desk);
+}
+
+.calendar-sheet__month {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--stamp);
+}
+
+.calendar-sheet__year {
+  margin: 0.2rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.calendar-sheet__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  align-content: start;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.calendar-sheet__weekday {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calendar-sheet--falling {
+  pointer-events: none;
+  animation: fall 0.8s ease-in forwards;
+  transform-origin: 20% 0;
+}
+
+@keyframes fall {
+  30% {
+    transform: translateY(20px) rotate(-6deg);
+  }
+
+  to {
+    transform: translateY(160%) rotate(28deg);
+    opacity: 0;
+  }
+}
+
+.tear-off__pull {
+  position: absolute;
+  bottom: -2.2rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.calendar-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.step-slider {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.step-slider input[type='range'] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 16rem;
+  accent-color: var(--stamp);
+}
+
+.step-slider ol {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.step-slider li.is-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.calendar-buttons {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.month-confirm {
+  margin-top: 1.5rem;
+}
+
+/* Tag auswählen */
+.day-picker {
+  max-width: 34rem;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+
+.day-grid__weekday {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.day {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.day:hover {
+  border-color: var(--ink);
+}
+
+.day svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.day__mark {
+  animation: draw 0.35s ease-out both;
+  stroke-dasharray: 160;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.age-verdict {
+  margin-top: 1.5rem;
+}
+
+.age-verdict__line {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+@media (width <= 760px) {
+  .birthday-game {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tear-off__buttons {
+  margin-top: 2.6rem;
+}

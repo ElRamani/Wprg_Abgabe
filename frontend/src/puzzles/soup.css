@@ -1,0 +1,254 @@
+.soup-game {
+  overflow-x: clip;
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+/* Schüssel von oben */
+.bowl {
+  position: relative;
+  width: min(540px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 16px #eef0fa,
+    6px 8px 0 rgb(35 48 107 / 14%);
+  transition: transform 0.8s ease-in-out;
+}
+
+.bowl--pouring {
+  transform: rotate(24deg) translateX(6%);
+}
+
+.bowl__broth {
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #dfa23c;
+  background:
+    radial-gradient(circle at 30% 28%, #fde7a6 0 4%, transparent 4.5%),
+    radial-gradient(circle at 72% 64%, #fde7a6 0 3%, transparent 3.5%),
+    radial-gradient(circle at 58% 22%, #fde7a6 0 2%, transparent 2.5%),
+    radial-gradient(circle at 24% 70%, #fde7a6 0 2.5%, transparent 3%),
+    #f6c95f;
+}
+
+.noodle {
+  --angle: 0deg;
+
+  position: absolute;
+  padding: 2px 3px;
+  border: none;
+  background: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.6vw, 1.4rem);
+  line-height: 1;
+  color: #fff4d2;
+  -webkit-text-stroke: 1.5px #b0711f;
+  paint-order: stroke fill;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  transition:
+    left 1s ease-in-out,
+    top 1s ease-in-out,
+    transform 1s ease-in-out;
+  animation: plop 0.35s ease-out both;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.noodle:hover {
+  -webkit-text-stroke-color: var(--ink);
+}
+
+.noodle--plain {
+  width: 1.7rem;
+  height: 0.6rem;
+  padding: 0;
+  border-radius: 99px;
+  background: #fff1c9;
+  border: 1.5px solid #b0711f;
+}
+
+.noodle--lifted {
+  opacity: 0.25;
+}
+
+@keyframes plop {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--angle)) scale(0);
+  }
+}
+
+.noodle-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: #fff4d2;
+  -webkit-text-stroke: 2px #b0711f;
+  paint-order: stroke fill;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.noodle-ghost.noodle--plain {
+  width: 2.2rem;
+  height: 0.8rem;
+}
+
+/* Löffel: liegt schräg in der Schüssel und dreht beim Umrühren eine Runde */
+.spoon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: rotate(38deg);
+}
+
+.spoon svg {
+  position: absolute;
+  left: 50%;
+  top: -16%;
+  width: 15%;
+  transform: translateX(-50%);
+  fill: #e4e7f4;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.bowl--stirring .spoon {
+  animation: stir 1.05s ease-in-out;
+}
+
+@keyframes stir {
+  to {
+    transform: rotate(398deg);
+  }
+}
+
+.pour-stream {
+  position: absolute;
+  top: 46%;
+  left: 92%;
+  height: 22px;
+  width: 0;
+  border-radius: 0 12px 12px 0;
+  background: #f6c95f;
+  border: 2px solid #dfa23c;
+  transform: rotate(-24deg);
+  transform-origin: left center;
+  animation: stream 1.2s 0.5s ease-in forwards;
+}
+
+@keyframes stream {
+  to {
+    width: 70%;
+  }
+}
+
+/* Namensfelder */
+.name-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.slots {
+  padding: 0.75rem 1rem 0.5rem;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  transition: background-color 0.8s 1s;
+}
+
+.slots--active {
+  border-color: var(--ink);
+}
+
+.slots--wet {
+  background: #fbe3a0;
+}
+
+.slots__label {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slots__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border-bottom: 2px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #fff4d2;
+  -webkit-text-stroke: 1.4px #96600f;
+  paint-order: stroke fill;
+}
+
+.slot--filled {
+  padding: 0;
+  border: 1.5px solid #ecd6a2;
+  border-radius: 6px;
+  background: #fff8e6;
+  cursor: pointer;
+}
+
+.slot--filled:hover {
+  border-color: var(--stamp);
+}
+
+.noodle--mini {
+  width: 70%;
+  height: 0.4rem;
+  border-radius: 99px;
+  background: #fff1c9;
+  border: 1.5px solid #b0711f;
+}
+
+.slots__preview {
+  margin: 0.3rem 0 0;
+  min-height: 1.6rem;
+}
+
+.pour-prompt {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+@media (width <= 820px) {
+  .soup-game {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .name-fields {
+    width: 100%;
+  }
+
+  .slots__row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pour-stream {
+    display: none;
+  }
+}

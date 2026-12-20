@@ -1,0 +1,62 @@
+.globe {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.globe__svg {
+  width: min(560px, 92vw);
+  height: auto;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 50%;
+}
+
+.globe__svg:active {
+  cursor: grabbing;
+}
+
+.globe__svg:focus-visible {
+  outline-offset: 6px;
+}
+
+.globe__ocean {
+  fill: var(--carbon-blue);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.globe__grid {
+  fill: none;
+  stroke: #b8cdf0;
+  stroke-width: 0.8;
+}
+
+.globe__land {
+  fill: #bfe6c9;
+  stroke: #5f9c74;
+  stroke-width: 1;
+}
+
+.globe__borders {
+  fill: none;
+  stroke: #8fc4a1;
+  stroke-width: 0.8;
+}
+
+.globe__cursor circle,
+.globe__cursor path {
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.globe__controls {
+  margin-top: 0;
+}
+
+.address-quote {
+  max-width: 38rem;
+  font-size: 1.15rem;
+}

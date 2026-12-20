@@ -1,0 +1,152 @@
+.snake {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.snake__name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  min-height: 3rem;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.snake__letter {
+  min-width: 0.7em;
+  text-align: center;
+  color: var(--line);
+}
+
+.snake__letter--back {
+  color: var(--ink);
+  animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.8);
+  }
+}
+
+.snake__board {
+  position: relative;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  line-height: 0;
+  box-shadow: 5px 7px 0 rgb(35 48 107 / 14%);
+}
+
+.snake__canvas {
+  display: block;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+.snake__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgb(253 253 251 / 82%);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.snake__overlay p {
+  margin: 0;
+  max-width: 18rem;
+  font-weight: 700;
+}
+
+.snake__pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.2rem);
+  grid-template-areas:
+    '. up .'
+    'left down right';
+  gap: 0.4rem;
+}
+
+.snake__pad button {
+  padding: 0.5rem 0;
+}
+
+.snake__pad button:nth-child(1) {
+  grid-area: up;
+}
+
+.snake__pad button:nth-child(2) {
+  grid-area: left;
+}
+
+.snake__pad button:nth-child(3) {
+  grid-area: down;
+}
+
+.snake__pad button:nth-child(4) {
+  grid-area: right;
+}
+
+/* Der Affe */
+.theft {
+  position: relative;
+  max-width: 28rem;
+  padding-top: 3rem;
+}
+
+.theft__field {
+  display: flex;
+  min-height: 3.2rem;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 1.2rem;
+  overflow: hidden;
+}
+
+.theft__letter {
+  display: inline-block;
+  animation: snatch 0.35s ease-in forwards;
+}
+
+@keyframes snatch {
+  to {
+    transform: translateY(-2.4rem) rotate(-25deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.theft__monkey {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  font-size: 3.2rem;
+  line-height: 1;
+  animation: monkey-run 2.4s linear forwards;
+}
+
+@keyframes monkey-run {
+  to {
+    left: -18%;
+  }
+}
+
+.theft__news {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 34rem;
+}

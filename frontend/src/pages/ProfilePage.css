@@ -1,0 +1,38 @@
+.profile {
+  display: grid;
+  gap: 2rem;
+}
+
+.profile__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+}
+
+.own-runs {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.own-run {
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.own-run p {
+  margin: 0 0 0.5rem;
+}
+
+.own-run__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.own-run__form .field {
+  flex: 1 1 14rem;
+}

@@ -1,0 +1,591 @@
+/*
+  Accounthölle – Gestaltung
+  Idee: ein niedliches Amt. Formulare auf Durchschlagpapier, Kugelschreiber-Blau
+  statt Schwarz, Handschrift für ausgefüllte Felder und Stempel für Erledigtes.
+*/
+
+:root {
+  --desk: #e6e3f3;
+  --paper: #fdfdfb;
+  --ink: #23306b;
+  --ink-soft: #59628c;
+  --line: #cfd3ea;
+  --stamp: #d23a6b;
+  --done: #1d8358;
+  --carbon-pink: #ffd9e4;
+  --carbon-yellow: #fff1ae;
+  --carbon-green: #d3f1dc;
+  --carbon-blue: #d8e8ff;
+  --accent: var(--carbon-yellow);
+
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  color-scheme: light;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--desk);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0 0 0.4em;
+}
+
+h2 {
+  font-size: 1.55rem;
+  margin: 1.4em 0 0.5em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.2em 0 0.4em;
+}
+
+p {
+  max-width: 68ch;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+/* ---------- Rahmen der Seite ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  font-weight: 700;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-header nav a.active {
+  border-bottom-color: var(--ink);
+}
+
+.page {
+  flex: 1;
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 6rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Papier ---------- */
+
+.sheet {
+  position: relative;
+  background: var(--paper);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  box-shadow:
+    0 1px 0 var(--line),
+    5px 7px 0 rgb(35 48 107 / 12%);
+}
+
+.slip {
+  background: var(--accent);
+  padding: 0.9rem 1.1rem;
+  border-top: 2px dashed rgb(35 48 107 / 35%);
+}
+
+.slip p {
+  margin: 0;
+}
+
+.controls-note {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.controls-note strong {
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.65em 1.25em;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.button:hover:not(:disabled) {
+  background: #33438c;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.button--light:hover:not(:disabled) {
+  background: var(--carbon-blue);
+}
+
+.button--danger {
+  background: var(--paper);
+  color: var(--stamp);
+  border-color: var(--stamp);
+}
+
+.button--danger:hover:not(:disabled) {
+  background: var(--carbon-pink);
+}
+
+.button--big {
+  font-size: 1.15rem;
+  padding: 0.8em 1.6em;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Formulare ---------- */
+
+.form {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+.input {
+  width: 100%;
+  padding: 0.55em 0.75em;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.field input:focus,
+.field select:focus,
+.input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--carbon-blue);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1rem;
+}
+
+.message {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid currentcolor;
+  background: rgb(255 255 255 / 60%);
+}
+
+.message--error {
+  color: var(--stamp);
+}
+
+.message--ok {
+  color: var(--done);
+}
+
+/* ---------- Stempel ---------- */
+
+.stamp {
+  display: inline-block;
+  padding: 0.15em 0.55em 0.05em;
+  border: 3px solid currentcolor;
+  border-radius: 7px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--done);
+  transform: rotate(var(--tilt, -7deg));
+  opacity: 0.88;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 120px 60px;
+}
+
+.stamp--red {
+  color: var(--stamp);
+}
+
+.stamp--thump {
+  animation: thump 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes thump {
+  from {
+    transform: rotate(calc(var(--tilt, -7deg) - 9deg)) scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ---------- Spiel-Anzeige ---------- */
+
+.ticket {
+  display: inline-flex;
+  gap: 1.25rem;
+  padding: 0.45rem 1.2rem;
+  background: var(--carbon-yellow);
+  font-variant-numeric: tabular-nums;
+  mask:
+    radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket span {
+  display: grid;
+  line-height: 1.15;
+}
+
+.ticket small {
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+}
+
+.ticket strong {
+  font-size: 1.15rem;
+}
+
+.hud {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Tipp-Knopf ---------- */
+
+.hint {
+  position: fixed;
+  left: clamp(0.75rem, 3vw, 1.5rem);
+  bottom: clamp(0.75rem, 3vw, 1.5rem);
+  z-index: 30;
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  max-width: min(22rem, calc(100vw - 1.5rem));
+}
+
+.hint__button {
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--carbon-yellow);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 rgb(35 48 107 / 20%);
+}
+
+.hint--nudge .hint__button {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+.hint__bubble {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  box-shadow: 3px 4px 0 rgb(35 48 107 / 15%);
+}
+
+.hint__bubble p {
+  margin: 0;
+}
+
+.hint__bubble small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+
+  80% {
+    transform: rotate(10deg) scale(1.08);
+  }
+
+  90% {
+    transform: rotate(-6deg);
+  }
+}
+
+/* ---------- Rätsel-Seiten ---------- */
+
+.puzzle__back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.puzzle__intro {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.puzzle__done {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- Tabellen ---------- */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.table th {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (width <= 640px) {
+  :root {
+    font-size: 17px;
+  }
+
+  .site-header {
+    gap: 1rem;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-row--reverse {
+  grid-template-columns: 1fr 3fr;
+}
+
+@media (width <= 640px) {
+  .field-row--reverse {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Medaillen ---------- */
+
+.medal {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: 2px solid currentcolor;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.medal--gold {
+  color: #a3740b;
+}
+
+.medal--silber {
+  color: #6b7280;
+}
+
+.medal--bronze {
+  color: #9a5b2e;
+}

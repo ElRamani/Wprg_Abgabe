@@ -1,0 +1,31 @@
+.highscores__filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--carbon-yellow);
+  border-top: 2px dashed rgb(35 48 107 / 30%);
+}
+
+.highscores__filter .field input,
+.highscores__filter .field select {
+  font-size: 0.95rem;
+  padding: 0.4em 0.6em;
+}
+
+.highscores__buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.table tr.is-mine td {
+  background: var(--carbon-green);
+  font-weight: 700;
+}
+
+.is-loading {
+  opacity: 0.6;
+}
